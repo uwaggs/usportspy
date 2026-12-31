@@ -87,9 +87,9 @@ def volleyball_get_pbp(gender, seasons=[]):
     combined_df = pd.DataFrame()
 
     if len(seasons):
-        h.validate_season("volleybal_pbp", seasons)
+         h.validate_season(f"{prefix}_pbp", seasons)
     else:
-        seasons = h.available_seasons("volleybal_pbp")
+        seasons= h.validate_season(f"{prefix}_pbp")
 
     for season in seasons:
         url = f"https://github.com/uwaggs/usports-data/releases/download/{prefix}_pbp/{prefix}_pbp_{h.year_to_season(season)}.csv"
